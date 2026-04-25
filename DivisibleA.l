@@ -1,18 +1,20 @@
-// Lex program to find # a’s divisible by 2 or b’s divisble by 3
-
 %{
 #include <stdio.h>
 %}
 
 %%
-([^aA \t\n]*[aA][^aA \t\n]*[aA])+([^aA \t\n]*)                 printf("Even A/a: %s\n", yytext);
-([^bB \t\n]*[bB][^bB \t\n]*[bB][^bB \t\n]*[bB])+([^bB \t\n]*) printf("Mult of 3 B/b: %s\n", yytext);
-[ \t\n]+                                                      ;
-[^ \t\n]+                                                     ;
+([^aA\n]*[aA][^aA\n]*[aA])+([^aA\n]*)             { printf("Matched (Even A/a): %s\n", yytext); }
+([^bB\n]*[bB][^bB\n]*[bB][^bB\n]*[bB])+([^bB\n]*) { printf("Matched (Mult of 3 B/b): %s\n", yytext); }
+.* { printf("Not matched: %s\n", yytext); }
+\n                                                { printf("Enter string: "); }
 %%
 
-int yywrap() { return 1; }
+int yywrap() {
+    return 1;
+}
+
 int main() {
+    printf("Enter string: ");
     yylex();
     return 0;
 }

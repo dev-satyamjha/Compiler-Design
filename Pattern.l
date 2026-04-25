@@ -1,14 +1,21 @@
-// Lex program to identify different patterns like aa, ab, not containing a, etc. in given string .
+%{
+#include <stdio.h>
+%}
 
 %%
-[A-Za-z]*aa[A-Za-z]* printf("Has aa: %s\n", yytext);
-[A-Za-z]*ab[A-Za-z]* printf("Has ab: %s\n", yytext);
-[^aA\s]+             printf("No a: %s\n", yytext);
-[A-Za-z]+            ; 
-.|\n                 ; 
+.*aa.* { printf("Pattern: contains 'aa'\n"); }
+.*ab.* { printf("Pattern: contains 'ab'\n"); }
+[^a\n]+     { printf("Pattern: does not contain 'a'\n"); }
+.* { printf("Pattern: other\n"); }
+\n          { printf("Enter string: "); }
 %%
-int yywrap() { return 1; }
+
+int yywrap() {
+    return 1;
+}
+
 int main() {
+    printf("Enter string: ");
     yylex();
     return 0;
 }

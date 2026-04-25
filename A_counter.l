@@ -1,15 +1,23 @@
-// Lex program to count number of a’s in given string.
+/* Lex program to count the number of 'a's in a given string. */
 
 %{
-int count=0;
+#include <stdio.h>
+int count = 0;
 %}
+
 %%
-a count++;
-.|\n ;
+a       { count++; }
+.       { }
+\n      { return 0; }
 %%
-int yywrap() { return 1; }
+
+int yywrap() {
+    return 1;
+}
+
 int main() {
+    printf("Enter string: ");
     yylex();
-    printf("Total count of 'a' is: %d\n", c);
+    printf("Count of 'a': %d\n", count);
     return 0;
 }

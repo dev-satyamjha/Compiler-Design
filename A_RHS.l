@@ -1,15 +1,21 @@
-// Lex program to find 4th symbol as ‘a’ from RHS
+/* Lex program to find 4th symbol as ‘a’ from RHS */
 
 %{
 #include <stdio.h>
 %}
+
 %%
-[^ \t\n]*a[^ \t\n][^ \t\n][^ \t\n] printf("Matched: %s\n", yytext);
-[^ \t\n]+ ;
-[ \t\n]+  ;
+.*a...$ { printf("Matched: %s\n", yytext); }
+.* { printf("Not matched: %s\n", yytext); }
+\n      { printf("Enter string: "); }
 %%
-int yywrap() { return 1; }
+
+int yywrap() {
+    return 1;
+}
+
 int main() {
+    printf("Enter string: ");
     yylex();
     return 0;
 }

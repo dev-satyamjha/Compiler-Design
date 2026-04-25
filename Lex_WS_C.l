@@ -1,4 +1,4 @@
-// Lex program to give output code after removing white spaces and comment.
+/* Lex program to give output code after removing white spaces and comment. */
 
 %{
 #include <stdio.h>
